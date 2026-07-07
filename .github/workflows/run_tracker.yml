@@ -2,9 +2,16 @@ name: Stock Price Check
 
 on:
   schedule:
-    # Triggers every 30 minutes, Monday through Friday automatically
-    - cron: '*/30 * * * 1-5'
-  workflow_dispatch: # Gives you a manual button to click and test anytime
+    # 1. Runs at 3:45 AM UTC (9:15 AM IST) - Market Open
+    - cron: '45 3 * * 1-5'
+    
+    # 2. Runs every 30 minutes from 4:00 AM to 9:30 AM UTC (9:30 AM IST to 3:00 PM IST)
+    - cron: '0,30 4-9 * * 1-5'
+    
+    # 3. Runs at 10:00 AM UTC (3:30 PM IST) - Market Close
+    - cron: '0 10 * * 1-5'
+
+  workflow_dispatch: # Keeps your manual test button active
 
 jobs:
   check-stocks:
